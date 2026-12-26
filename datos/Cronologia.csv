@@ -1,0 +1,14 @@
+﻿fecha;hito;entidad;detalle;referencia;estado;fuente
+2026-11-25;Inicio de la contingencia;Gobierno;Aviso y requerimiento de información por el incidente en Los Bronces.;V3;Documentado;https://www.gob.cl/noticias/contingencia-los-bronces-conoce-las-medidas-adoptadas-y-el-estad/
+2026-11-25;Cierres preventivos de noviembre;SMA;El IFA p. 91 refiere avisos del operador para San Enrique a las 14:37, Lo Gallo a las 14:47 y Vitacura y El Bollo a las 15:24. Son antecedentes de noviembre.;P32;Documentado;https://snifa.sma.gob.cl/General/Descargar/1104458097
+2026-12-01;Muestreo en el río San Francisco;DGA;Informe 397/26. Contrastar con afluentes y puntos aguas arriba.;S2;Medido;https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/datos/informes.json
+2026-12-04;Muestreo en Los Almendros;DGA;Informe 405/26. Manganeso total de 15,900 mg/L.;S2;Medido;https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/datos/informes.json
+2026-12-17;Formulación de cargos;SMA;D-310-2026. Procedimiento en curso.;S7_3;Documentado;https://snifa.sma.gob.cl/General/Descargar/2060100101657
+2026-12-19;Cierre preventivo;DGA;RE 2425, pp. 2–3. Rige desde la notificación. Para obras con MEE se pide registro por ticket.;P31;Documentado;https://dga.mop.gob.cl/uploads/sites/13/2026/12/Res-ex-2425-1.pdf
+2026-12-20;Muestreo en el Maipo;PUCV / UPLA;Tres puntos fluviales y un pozo APR antes del tratamiento. Informe difundido el 24.;S23;Medido;https://www.biobiochile.cl/static/documentos/2026/12/rio-maipo.pdf
+2026-12-22;Seguimiento de ecosistemas;MMA / SBAP;Monitoreo comunicado. Resultados individuales pendientes.;S20;Anunciado;https://mma.gob.cl/comienzan-monitoreos-intensivos-en-la-cuenca-del-rio-mapocho-tras-las-descargas-de-los-bronces-de-anglo-american/
+2026-12-23;Estimación en tejidos;ACHIPIA;Minuta 14, pp. 14–15. Se distinguen mediciones y medianas modeladas.;S19;Modelado;https://www.achipia.gob.cl/wp-content/uploads/2026/12/Minuta-Tecnica-N%C2%B014_-seguimiento-de-los-riesgos-agronomicos-y-de-inocuidad-evento-Los-Bronces.pdf
+2026-12-24;Mallarauco;Minsal;Autorización comunicada para el canal. Hora de operación pendiente.;S14;Documentado;https://www.minsal.cl/minsal-prohibe-venta-de-lechugas-regadas-con-agua-del-rio-mapocho-como-medida-preventiva-y-autoriza-la-apertura-de-la-bocatoma-mallarauco/
+2026-12-25;Reapertura general;Gobierno;Decisión comunicada durante la noche según la vocería del día siguiente.;S8;Anunciado;https://www.gob.cl/reportemapocho/
+2026-12-26;Balance de la captación;Gobierno / SISS;A las 07:00 se informan 0,601 mg/L de manganeso en agua cruda.;S8;Anunciado;https://www.gob.cl/reportemapocho/
+2026-12-26;Lechugas;Minsal;Se precisa una excepción predial a la espera de contramuestra.;Y7;Anunciado;https://www.youtube.com/watch?v=ZDoZjL7_Hf0

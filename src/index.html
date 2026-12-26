@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es-CL"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><title>Observatorio Los Bronces · Calidad del agua</title>
+<meta name="description" content="Consulta las mediciones del San Francisco, Mapocho y Maipo, su historia y las fuentes de la emergencia. Edición independiente al 26 de diciembre de 2026.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://ache1312.github.io/losbronces/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2046%2046%22%20width%3D%2243%22%20height%3D%2243%22%20aria-hidden%3D%22true%22%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2244%22%20height%3D%2244%22%20rx%3D%2214%22%20fill%3D%22%23086759%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M5%2024%2016%2010%2022%2018%2028%209%2041%2025%2029%2020%2026%2021%2022%2024%2016%2019%2011%2024Z%22%2F%3E%3Cpath%20d%3D%22M7%2028Q15%2024%2022%2028T39%2028M10%2034Q15%2031%2022%2034T36%2034%22%20fill%3D%22none%22%20stroke%3D%22%238ce4d3%22%20stroke-width%3D%223.1%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<meta property="og:locale" content="es_CL">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Observatorio Los Bronces · Calidad del agua">
+<meta property="og:description" content="Consulta las mediciones del San Francisco, Mapocho y Maipo, su historia y las fuentes de la emergencia. Edición independiente al 26 de diciembre de 2026.">
+<meta property="og:url" content="https://ache1312.github.io/losbronces/">
+<meta property="og:image" content="https://ache1312.github.io/losbronces/vista.png">
+<meta property="og:image:alt" content="Mapa de la cuenca y ficha de la estación Los Almendros">
+<meta name="twitter:card" content="summary_large_image">
+
+<style>@@CSS@@</style></head><body>
+<noscript>Activa JavaScript para explorar el tablero. También puedes consultar el <a href="./Contraste_Reporte_Mapocho.pdf">contraste en PDF</a> o los <a href="./datos.zip">datos en ZIP</a>.</noscript>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header><div class="wide top"><a class="brand" href="#mapa"><svg viewBox="0 0 46 46" width="43" height="43" aria-hidden="true"><rect x="1" y="1" width="44" height="44" rx="14" fill="#086759"/><path fill="#fff" d="M5 24 16 10 22 18 28 9 41 25 29 20 26 21 22 24 16 19 11 24Z"/><path d="M7 28Q15 24 22 28T39 28M10 34Q15 31 22 34T36 34" fill="none" stroke="#8ce4d3" stroke-width="3.1" stroke-linecap="round"/></svg><span>Observatorio <b>Los Bronces</b></span></a><nav aria-label="Principal" id="nav"></nav><button class="download" aria-label="Descargar datos" data-action="download"><i data-icon="download"></i><span>Descargar datos</span></button></div></header>
+<main id="contenido" class="wide" tabindex="-1">
+<section id="mapa" class="page">
+<div class="intro"><div><h1>Calidad del agua</h1><p>Cuenca San Francisco – Mapocho – Maipo <span>Emergencia desde el 25 nov 2026</span></p></div><button class="cut" data-action="corte"><i data-icon="calendar"></i>Corte al 26 dic 2026<i data-icon="info"></i></button></div>
+<div class="brief" aria-label="Información al corte">
+<button data-action="red"><i class="blue" data-icon="tap"></i><span><b>Agua potable</b><small>Gob.cl, 26 dic · Sin incumplimientos informados</small></span><i data-icon="right"></i></button>
+<button data-action="rio"><i class="ochre" data-icon="waves"></i><span><b>Ríos y canales</b><small>Se recomienda evitar el contacto</small></span><i data-icon="right"></i></button>
+<button data-action="riego"><i class="mint" data-icon="plant"></i><span><b>Riego</b><small>Apertura anunciada · Ver restricciones</small></span><i data-icon="right"></i></button>
+</div>
+<div class="workspace">
+<div class="mapcard">
+<div id="map" aria-label="Mapa interactivo de la cuenca. Los puntos también están en el buscador.">
+<div id="surface" tabindex="0" aria-label="Vista del mapa. Mueve con las flechas o usa los botones de zoom."><div id="carto"></div></div>
+<div class="maptools"><button data-action="search" class="search" aria-label="Buscar estación o bocatoma"><i data-icon="search"></i><span>Buscar estación o bocatoma</span></button><button data-action="layers" class="layers"><i data-icon="layers"></i>Capas</button></div>
+<div class="zooms"><button data-action="plus" aria-label="Acercar"><i data-icon="plus"></i></button><button data-action="minus" aria-label="Alejar"><i data-icon="minus"></i></button><button data-action="home" aria-label="Ver cuenca completa" title="Ver cuenca completa"><i data-icon="fit"></i></button></div>
+<div id="scale"></div><button class="credits" data-action="credits">MOP · DGA · Mapzen · Natural Earth</button>
+</div>
+<div class="legend" id="legend"></div>
+</div>
+<aside id="inspector" aria-live="polite"></aside>
+</div>
+<div class="following"><div><div class="sectiontitle"><h2>Claves de la emergencia</h2></div><div id="quick" class="paper"></div></div><div><div class="sectiontitle"><h2>Últimas vocerías</h2><a href="#vocerias" data-action="clearV">Ver todas →</a></div><div id="latest" class="paper"></div></div></div>
+</section>
+<section id="mediciones" class="page" hidden>
+<div class="intro"><div><h1>Mediciones de 2026</h1><p>Filtra por lugar, laboratorio y fecha de muestreo. Las horas corresponden a Chile continental.</p></div><button class="secondary" data-action="reset">Limpiar filtros</button></div>
+<div class="paper padded"><div class="filters" id="dataFilters"></div>
+<div id="analysis"></div></div><div id="tableout"></div>
+</section>
+<section id="historicos" class="page" hidden>
+<div class="intro"><div><h1>Históricos de la DGA</h1><p>1966–2025 · 29 estaciones · 71.681 registros. La cobertura cambia según el lugar y el parámetro.</p></div><button class="secondary" data-action="histInfo">Cómo comparar</button></div>
+<div class="paper padded"><div class="filters" id="historyFilters"></div><div id="history"></div></div><div id="histRows"></div>
+</section>
+<section id="vocerias" class="page" hidden>
+<div class="intro"><div><h1>Vocerías y documentos</h1><p>Consulta los anuncios, sus respaldos y las diferencias con los datos disponibles.</p></div><button class="secondary" data-action="coverage">Cobertura audiovisual</button></div>
+<div class="tabs" id="voiceTabs"></div><div id="voices"></div>
+</section>
+<section id="fuentes" class="page" hidden>
+<div class="intro"><div><h1>Fuentes y método</h1><p>Inventario parcial al 26 de diciembre de 2026. Los enlaces externos requieren conexión.</p></div><button data-action="download" class="secondary">Descargas</button></div>
+<div class="tabs" id="sourceTabs"></div><div id="sources"></div>
+</section>
+<footer><span>Observatorio Los Bronces · v3 · 26 dic 2026 · <a href="https://github.com/ache1312/losbronces" target="_blank" rel="noopener noreferrer">Código y datos ↗</a></span><span>Edición independiente sin actualización en vivo. <a href="https://www.gob.cl/reportemapocho/" target="_blank" rel="noopener">Reporte oficial ↗</a></span></footer>
+</main><dialog id="dialog" aria-labelledby="dialogTitle"><div class="dhead"><h2 id="dialogTitle"></h2><button data-action="close" aria-label="Cerrar"><i data-icon="x"></i></button></div><div id="modalBody"></div></dialog>
+<script id="dataset" type="application/json">@@DATA@@</script><script>@@JS@@</script></body></html>

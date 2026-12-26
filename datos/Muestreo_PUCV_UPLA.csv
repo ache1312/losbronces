@@ -1,0 +1,5 @@
+﻿Punto;Matriz;Mn PUCV mg/L;Mn UPLA mg/L;Cu PUCV mg/L;Cu UPLA mg/L;pH;CE µS/cm;SDT mg/L;Temperatura °C
+1;Río Maipo;0,509;0,970;0,205;0,541;6,5;950;450;24,1
+2;Pozo APR Cuncumén (antes de tratar);1,004;0,403;<0,050;0,038;6,8;2100;1110;22,4
+3;Río Maipo;0,741;1,080;0,764;0,098;6,9;840;420;20,8
+4;Río Maipo;0,662;0,628;0,378;0,282;6,8;890;440;22,3

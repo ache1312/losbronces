@@ -20,8 +20,8 @@ const info = [
     'Captación San Enrique',
     '0,601 mg/L',
     'El balance del 26 informa ese valor de manganeso a las 07:00, en agua cruda. La operación requiere un valor sostenido bajo 0,6 mg/L.',
-    'Una lectura aislada no acredita esa condición. El autocontrol recuperado contiene 170 lecturas de manganeso disuelto del 23 al 30 de noviembre. Faltan la serie de diciembre, la fracción del dato comunicado, caudal y control de calidad.',
-    'Y7|Balance · 04:42|AA|Autocontrol',
+    'El gráfico muestra 28 máximos diarios hasta el 22 de diciembre. Desde el 23 publica cuatro lecturas puntuales. Seis máximos coinciden al redondear con la planilla de noviembre. Falta la serie de diciembre con caudal y controles de calidad.',
+    'SE32|Gráfico oficial|Y7|Balance · 04:42|SEA3|Planilla de noviembre',
   ],
   [
     'Muestreo de la DGA',
@@ -92,8 +92,7 @@ function section([title, n, a, b, keys], i) {
   );
 }
 const css = `@page{margin:0;size:A4}
-@font-face{font-family:Public;src:url(data:font/woff2;base64,${fs.readFileSync(path.join(src, 'public-sans.woff2')).toString('base64')});font-weight:100 900}
-*{box-sizing:border-box}body{font:14.5px/1.45 Public,sans-serif;color:#19333e;margin:0;print-color-adjust:exact}
+*{box-sizing:border-box}body{font:14.5px/1.45 Arial,sans-serif;color:#19333e;margin:0;print-color-adjust:exact}
 article{width:210mm;height:296.5mm;padding:13mm 15mm 10mm;display:flex;flex-direction:column;break-after:page}article:last-child{break-after:auto}
 header,footer{display:flex;align-items:center;gap:11px;color:#526875}header b{color:#18303b;font-size:17px;letter-spacing:-.5px}
 header span,footer span{margin-left:auto}header span{color:#086759;font-weight:680}
@@ -156,6 +155,17 @@ const page = (i) =>
       printBackground: true,
       preferCSSPageSize: true,
       tagged: true,
+    });
+    // La segunda ficha reutiliza la vista de impresión del HTML autocontenido.
+    await p.goto(require('url').pathToFileURL(path.join(base, 'public', 'index.html')).href + '#san-enrique');
+    await p.emulateMedia({media:'print'});
+    await p.evaluate(() => document.fonts.ready);
+    await p.locator('#seSheet').waitFor({state:'visible'});
+    const height = await p.locator('#seSheet').evaluate(el => el.scrollHeight);
+    if (height > 1030) throw Error('Ficha San Enrique excede una página A4 (' + height + ' px)');
+    await p.pdf({
+      path: path.join(base, 'public', 'San_Enrique_32_dias.pdf'),
+      printBackground: true, preferCSSPageSize: true, tagged: true,
     });
   } finally {
     await b.close();

@@ -60,17 +60,24 @@ const assert = require('assert/strict'),
     );
     for (let w of [320, 375, 430, 768, 1024, 1440]) {
       await p.setViewportSize({ width: w, height: 900 });
-      for (let k of ['mapa', 'mediciones', 'historicos', 'vocerias', 'fuentes']) {
+      for (let k of ['mapa', 'mediciones', 'san-enrique', 'historicos', 'vocerias', 'fuentes']) {
         await p.evaluate((v) => {
           location.hash = v;
         }, k);
         await p.waitForFunction((v) => !document.getElementById(v).hidden, k);
+        if (k === 'san-enrique') {
+          await p.evaluate(() => {document.getElementById('seTable').open = true;});
+          const labels = await p.locator('#seChart [data-day]').evaluateAll(nodes =>
+            nodes.map(n => ({left:n.getBoundingClientRect().left, right:n.getBoundingClientRect().right})));
+          assert(labels.length >= 5 && labels.every((a,i) => i===0 || a.left > labels[i-1].right),
+            'Fechas superpuestas en ' + w);
+        }
         const offset = await p.evaluate(() => document.body.scrollWidth - innerWidth);
         assert(offset < 2, 'Desborde ' + k + ' ' + w + ' en ' + offset + ' px');
       }
     }
     assert.deepEqual(errors, []);
-    console.log('OK · cinco vistas sin desborde horizontal a 320, 375, 430, 768, 1024 y 1.440 px.');
+    console.log('OK · seis vistas sin desborde horizontal a 320, 375, 430, 768, 1024 y 1.440 px.');
   } finally {
     await b.close();
   }

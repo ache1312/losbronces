@@ -145,11 +145,13 @@ function route() {
     $('contenido').focus();
     return;
   }
-  page = views.some(([k]) => hash === k) ? hash : 'mapa';
+  page = views.some(([k]) => hash === k) || hash === 'san-enrique' ? hash : 'mapa';
+  const inSanEnrique = page === 'san-enrique';
+  $('san-enrique').hidden = !inSanEnrique;
   for (const [k] of views) {
     $(k).hidden = page !== k;
     const l = document.querySelector('nav a[href="#' + k + '"]');
-    if (k === page) l.setAttribute('aria-current', 'page');
+    if (k === (inSanEnrique ? 'mediciones' : page)) l.setAttribute('aria-current', 'page');
     else l.removeAttribute('aria-current');
   }
   closeDialog();
@@ -160,6 +162,7 @@ function route() {
     },
     historicos: historyView,
     mediciones: measureView,
+    'san-enrique': sanEnriqueView,
     vocerias: voiceView,
     fuentes: sourceView,
   })[page]();
@@ -674,7 +677,7 @@ function inspector() {
     if (p.id === 'SE')
       out +=
         '<small>Último dato del archivo recuperado de noviembre. ' +
-        action('contrast', 'Ver reporte del 26 dic', 'bare', '1') +
+        action('sanEnrique', 'Ver gráfico de los 32 días', 'bare') +
         '</small>';
     out += `<div class="sourcebar">${link(last.fuente, last.origen === 'DGA' ? 'DGA · ' + last.informe : p.lab)}${db.hist[p.id] ? action('historic', icon('history') + ' Históricos', 'bare', p.id) : action('point', 'Procedencia', 'bare', p.id)}</div>${action('filtered', 'Ver mediciones ' + icon('arrow'), 'primary', selected)}`;
   }
@@ -773,7 +776,7 @@ function measureView() {
     if (p.id === 'SE')
       note =
         'Autocontrol del 23 al 30 nov, con intervalos irregulares. Faltan caudal simultáneo y control de calidad. ' +
-        action('contrast', 'Comparar con el 26 dic', 'bare', '1');
+        action('sanEnrique', 'Ver los 32 días publicados por el Gobierno', 'bare');
     if (p.id === 'RED')
       note =
         'Máximos diarios publicados para la red entre el 1 nov y el 21 dic. El piso de Mn del gráfico impide distinguir un valor exacto de 0,016 de uno inferior. ' +
@@ -1016,6 +1019,8 @@ function compareCard(c) {
           S9: 'Minsal',
           S10: 'SISS',
           AA: 'Autocontrol',
+          SE32: 'Gráfico oficial',
+          SER60: 'Expediente judicial',
           S2: 'Índice DGA',
           S4: 'DGA 22 dic',
           P31: 'RE 2425',
@@ -1060,7 +1065,7 @@ function voiceView() {
   if (vt === 'contraste')
     html(
       'voices',
-      `<div class="bar"><h2>Lo que informa el Gobierno y cómo se contrasta</h2>${action('csv', icon('download') + ' Contraste CSV', 'secondary', 'compare')}</div><p>El ${ref('share', 'enlace compartido')} dirige al ${ref('S8', 'Reporte Mapocho')}. Se revisó la versión del 26 de diciembre de 2026.</p><div class="grid">${db.compare.map((c, i) => (i === 1 ? compareCard(c).replace('</article>', action('contrast', 'Ver las cuatro cifras comunicadas', 'bare', '1') + '</article>') : compareCard(c))).join('')}</div>`,
+      `<div class="bar"><h2>Lo que informa el Gobierno y cómo se contrasta</h2>${action('csv', icon('download') + ' Contraste CSV', 'secondary', 'compare')}</div><p>El ${ref('share', 'enlace compartido')} dirige al ${ref('S8', 'Reporte Mapocho')}. Se revisó la versión del 26 de diciembre de 2026.</p><div class="grid">${db.compare.map((c, i) => (i === 1 ? compareCard(c).replace('</article>', action('sanEnrique', 'Ver gráfico de 32 días →', 'bare') + '</article>') : compareCard(c))).join('')}</div>`,
     );
   if (vt === 'prensa') {
     html(
@@ -1272,7 +1277,7 @@ function daily() {
     db.statements
       .map(
         (r) =>
-          `<div class="source"><div class="rowhead"><b>${date(r.fecha_referida)} ${r.hora_de_lectura_informada} · ${r.cifra_comunicada} mg/L</b>${status(r.estado)}</div><p>${esc(r.nota)}</p><div class="inline">${link(r.contraste, 'Texto oficial')} ${link(r.voceria, 'Vocería del ' + date(r.fecha_voceria) + ' · ' + r.minuto)}</div></div>`,
+          `<div class="source"><div class="rowhead"><b>${date(r.fecha_referida)} ${r.hora_de_lectura_informada} · ${r.cifra_comunicada} mg/L</b>${status(r.estado)}</div><p>${esc(r.nota)}</p><div class="inline">${link(r.contraste, r.contraste === S.SE32.url ? 'Gráfico oficial' : 'Texto oficial')} ${link(r.voceria, 'Vocería del ' + date(r.fecha_voceria) + ' · ' + r.minuto)}</div></div>`,
       )
       .join('') +
     action('csv', 'Descargar cifras comunicadas', 'secondary', 'statements')
@@ -1281,7 +1286,7 @@ function daily() {
 function showContrast(i) {
   const cross = [
     ['drinking', 'Ver máximos de la red'],
-    ['intake', 'Serie de San Enrique'],
+    ['sanEnrique', 'Ver gráfico de 32 días'],
     ['reports', 'Índice de informes'],
     ['gates', 'Bitácora de bocatomas'],
     ['t13', 'Abrir registro T13'],
@@ -1297,11 +1302,12 @@ function downloads() {
   modal(
     'Descargar datos',
     (location.protocol === 'https:' || location.protocol === 'http:'
-      ? '<div class="callout public-downloads"><a href="./Contraste_Reporte_Mapocho.pdf" target="_blank" rel="noopener">Contraste con Gob.cl · PDF ↗</a><a href="./datos.zip" download="Los_Bronces_v3_Datos.zip">Datos y mapas · ZIP ↓</a><a href="./index.html" download="Los_Bronces_Observatorio_v3.html">Tablero sin conexión · HTML ↓</a></div>'
+      ? '<div class="callout public-downloads"><a href="./Contraste_Reporte_Mapocho.pdf" target="_blank" rel="noopener">Contraste con Gob.cl · PDF ↗</a><a href="./datos.zip" download="Los_Bronces_v3_1_Datos.zip">Datos y mapas · ZIP ↓</a><a href="./index.html" download="Los_Bronces_Observatorio_v3_1.html">Tablero sin conexión · HTML ↓</a></div>'
       : '') +
     '<p>Los CSV usan punto y coma y codificación UTF-8. En cada tabla también puedes exportar la selección filtrada.</p>' +
       [
         ['rows', 'Mediciones de 2026', '4.633 registros, incluidas marcas y agregados'],
+        ['seDaily', 'San Enrique · 32 días', '28 máximos diarios y cuatro lecturas puntuales del gráfico oficial'],
         [
           'statements',
           'San Enrique · balances del 23 al 26 dic',
@@ -1356,6 +1362,7 @@ function dl(k) {
   }
   csv(
     {
+      seDaily: 'San_Enrique_32_dias',
       statements: 'San_Enrique_comunicados',
       red: 'Agregados_red',
       filtered: 'Mediciones_filtradas',
@@ -1476,6 +1483,7 @@ const handlers = {
     switchV('prensa');
   },
   drinking: () => openData('RED', 'Mn'),
+  sanEnrique: () => go('san-enrique'),
   intake: () => openData('SE', 'Mn-d'),
   maipo: () => openData('P3', 'Cu'),
   mn: () => {
@@ -1492,7 +1500,7 @@ const handlers = {
   corte: () =>
     modal(
       'Qué cubre este corte',
-      `<p>Edición independiente del 26 de diciembre de 2026, sin actualización automática. Cada fuente tiene una fecha distinta.</p>${pairs({ DGA: '29 informes de la cuenca. Última toma en el índice el 17 dic.', CEA: 'Muestras del 19 al 23 dic, presentadas por el titular.', Maipo: 'PUCV y UPLA, toma del 20 dic.', 'Red potable': 'Máximos diarios del 1 nov al 21 dic.', 'San Enrique': 'Autocontrol del 23 al 30 nov y declaraciones posteriores separadas.', Canales: 'Tabla de ANAM del 22 y 23 dic.' })}<p>Para decisiones de hoy, revisa las indicaciones vigentes de la autoridad. ${ref('S8', 'Reporte oficial')} · Salud Responde <a href="tel:6003607777">600 360 7777</a>.</p>${action('vt', 'Contrastar el reporte', 'primary', 'contraste')}`,
+      `<p>Edición independiente del 26 de diciembre de 2026, sin actualización automática. Cada fuente tiene una fecha distinta.</p>${pairs({ DGA: '29 informes de la cuenca. Última toma en el índice el 17 dic.', CEA: 'Muestras del 19 al 23 dic, presentadas por el titular.', Maipo: 'PUCV y UPLA, toma del 20 dic.', 'Red potable': 'Máximos diarios del 1 nov al 21 dic.', 'San Enrique': 'Autocontrol del 23 al 30 nov. Gráfico oficial del 25 nov al 26 dic, separado de las lecturas del operador.', Canales: 'Tabla de ANAM del 22 y 23 dic.' })}<p>Para decisiones de hoy, revisa las indicaciones vigentes de la autoridad. ${ref('S8', 'Reporte oficial')} · Salud Responde <a href="tel:6003607777">600 360 7777</a>.</p>${action('vt', 'Contrastar el reporte', 'primary', 'contraste')}`,
     ),
   credits: () =>
     modal(
@@ -1614,7 +1622,7 @@ html(
     line(
       'contrast',
       'Manganeso en San Enrique',
-      'Contrastar lo comunicado del 23 al 26 dic con el autocontrol.',
+      'Revisar las cuatro vocerías y su respaldo en el gráfico.',
       'waves',
       '1',
     ) +
@@ -1651,6 +1659,7 @@ html(
     ) +
     line('t13', 'Verificación del clip de T13', '26 dic · Audio, minutaje y contexto de la vocería.', 'mic'),
 );
+/* SAN_ENRIQUE */
 new ResizeObserver(() => {
   if (page === 'mapa') drawMap();
 }).observe($('map'));

@@ -24,6 +24,7 @@
 <button data-action="red"><i class="blue" data-icon="tap"></i><span><b>Agua potable</b><small>Gob.cl, 26 dic · Sin incumplimientos informados</small></span><i data-icon="right"></i></button>
 <button data-action="rio"><i class="ochre" data-icon="waves"></i><span><b>Ríos y canales</b><small>Se recomienda evitar el contacto</small></span><i data-icon="right"></i></button>
 <button data-action="riego"><i class="mint" data-icon="plant"></i><span><b>Riego</b><small>Apertura anunciada · Ver restricciones</small></span><i data-icon="right"></i></button>
+<button data-action="sanEnrique"><i class="mint" data-icon="chart"></i><span><b>Manganeso en San Enrique</b><small>Ver 32 días de datos del río</small></span><i data-icon="right"></i></button>
 </div>
 <div class="workspace">
 <div class="mapcard">
@@ -40,9 +41,60 @@
 <div class="following"><div><div class="sectiontitle"><h2>Claves de la emergencia</h2></div><div id="quick" class="paper"></div></div><div><div class="sectiontitle"><h2>Últimas vocerías</h2><a href="#vocerias" data-action="clearV">Ver todas →</a></div><div id="latest" class="paper"></div></div></div>
 </section>
 <section id="mediciones" class="page" hidden>
-<div class="intro"><div><h1>Mediciones de 2026</h1><p>Filtra por lugar, laboratorio y fecha de muestreo. Las horas corresponden a Chile continental.</p></div><button class="secondary" data-action="reset">Limpiar filtros</button></div>
+<div class="intro"><div><h1>Mediciones de 2026</h1><p>Filtra por lugar, laboratorio y fecha de muestreo. Las horas corresponden a Chile continental. <a href="#san-enrique">Ver gráfico de San Enrique</a></p></div><button class="secondary" data-action="reset">Limpiar filtros</button></div>
 <div class="paper padded"><div class="filters" id="dataFilters"></div>
 <div id="analysis"></div></div><div id="tableout"></div>
+</section>
+<section id="san-enrique" class="page" hidden>
+  <div class="intro">
+    <div><h1 tabindex="-1" id="seTitle">Manganeso en San Enrique</h1>
+    <p>Agua del río Mapocho antes del tratamiento · 25 nov al 26 dic de 2026</p></div>
+    <div class="se-links"><a class="se-back" href="#mediciones"><i data-icon="left"></i> Mediciones</a>
+    <a id="sePDF" href="./San_Enrique_32_dias.pdf" download>Ficha de 32 días · PDF <i data-icon="download"></i></a></div>
+  </div>
+  <div class="paper se-layout">
+    <div class="se-plot">
+      <div class="se-controls">
+        <h2 id="seHeading">Valores publicados</h2>
+        <div role="group" aria-label="Período del gráfico" class="se-switch">
+          <button id="seAll" aria-pressed="true">32 días</button>
+          <button id="seLast" aria-pressed="false">23 al 26 dic</button>
+        </div>
+      </div>
+      <div class="se-key" id="seLegend"></div>
+      <svg id="seChart" role="slider" aria-labelledby="seHeading" aria-describedby="seHelp" tabindex="0" aria-orientation="horizontal"></svg>
+      <div class="se-readout">
+        <button id="sePrev" aria-label="Día anterior"><i data-icon="left"></i></button>
+        <div id="seValue" aria-live="polite" aria-atomic="true"></div>
+        <button id="seNext" aria-label="Día siguiente"><i data-icon="right"></i></button>
+      </div>
+      <div class="se-below">
+        <p id="seHelp">Toca una fecha o usa las flechas para ver su valor.</p>
+        <button id="seCSV" class="secondary"><i data-icon="download"></i><span></span></button>
+      </div>
+    </div>
+    <div class="se-explain">
+      <h2>¿Qué cambió el 23 de diciembre?</h2>
+      <p>Hasta el 22 se publicó el valor más alto de cada día. Desde el 23 se muestra una lectura tomada en un momento del día. En otras horas pudo ser más alta.</p>
+      <div id="seRecent" aria-label="Lecturas puntuales" role="group"></div>
+      <div class="se-caution">
+        <b>¿Qué significa 0,601 mg/L?</b>
+        <p>El 26 a las 07:00, el valor informado estaba 0,001 mg/L por encima de 0,6 mg/L. El Gobierno indica que debe mantenerse bajo 0,6 para volver a captar agua.</p>
+        <p>Este criterio se aplica a la captación del río. Para saber sobre el agua de la llave, consulta los <button class="bare" data-action="red">datos de la red potable</button>.</p>
+      </div>
+    </div>
+  </div>
+  <div class="paper se-evidence">
+    <h2>¿Tenemos todas las mediciones?</h2>
+    <p>Tenemos las 32 cifras que publicó el Gobierno. Falta la planilla con las mediciones de cada hora de diciembre.</p>
+    <div id="seEvidence"></div>
+    <details id="seTable"><summary id="seSummary"></summary>
+      <table><thead><tr><th scope="col">Fecha</th><th scope="col">mg/L</th><th scope="col">Dato publicado y respaldo</th></tr></thead>
+      <tbody id="seRows"></tbody></table>
+    </details>
+    <div class="se-method" id="seMethod"></div>
+  </div>
+  <article id="seSheet"></article>
 </section>
 <section id="historicos" class="page" hidden>
 <div class="intro"><div><h1>Históricos de la DGA</h1><p>1966–2025 · 29 estaciones · 71.681 registros. La cobertura cambia según el lugar y el parámetro.</p></div><button class="secondary" data-action="histInfo">Cómo comparar</button></div>
@@ -56,6 +108,6 @@
 <div class="intro"><div><h1>Fuentes y método</h1><p>Inventario parcial al 26 de diciembre de 2026. Los enlaces externos requieren conexión.</p></div><button data-action="download" class="secondary">Descargas</button></div>
 <div class="tabs" id="sourceTabs"></div><div id="sources"></div>
 </section>
-<footer><span>Observatorio Los Bronces · v3 · 26 dic 2026 · <a href="https://github.com/ache1312/losbronces" target="_blank" rel="noopener noreferrer">Código y datos ↗</a></span><span>Edición independiente sin actualización en vivo. <a href="https://www.gob.cl/reportemapocho/" target="_blank" rel="noopener">Reporte oficial ↗</a></span></footer>
+<footer><span>Observatorio Los Bronces · v3.1 · 26 dic 2026 · <a href="https://github.com/ache1312/losbronces" target="_blank" rel="noopener noreferrer">Código y datos ↗</a></span><span>Edición independiente sin actualización en vivo. <a href="https://www.gob.cl/reportemapocho/" target="_blank" rel="noopener">Reporte oficial ↗</a></span></footer>
 </main><dialog id="dialog" aria-labelledby="dialogTitle"><div class="dhead"><h2 id="dialogTitle"></h2><button data-action="close" aria-label="Cerrar"><i data-icon="x"></i></button></div><div id="modalBody"></div></dialog>
 <script id="dataset" type="application/json">@@DATA@@</script><script>@@JS@@</script></body></html>

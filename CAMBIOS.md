@@ -1,6 +1,16 @@
-# Observatorio Los Bronces · v3 · 26 de diciembre de 2026
+# Observatorio Los Bronces · 26 de diciembre de 2026
 
-## Datos nuevos y correcciones
+## Versión 3.1 · San Enrique
+
+- Se añadió una vista interactiva con enlace directo, dos escalas lineales, tabla accesible, exportación del período seleccionado y una ficha PDF de una página. Desde la portada se accede por **Manganeso en San Enrique**.
+- Se transcribieron las 32 etiquetas del gráfico oficial, se cotejaron las nueve cifras de la lámina en X y se separaron 28 máximos diarios de cuatro lecturas puntuales. Las 4.633 filas de 2026 se conservan sin cambios.
+- Se verificaron seis máximos con la planilla original de noviembre y cuatro cifras previamente comunicadas. Se documentó la unidad escrita del 25 de diciembre y se conservó la salvedad sobre el audio. Los 22 máximos de diciembre aún carecen de la planilla original en esta edición.
+- Se añadieron cuatro fuentes al inventario con los identificadores SE32, XG26, SEA3 y SER60. Se actualizó el contraste con Reporte Mapocho en el tablero, las tablas y el PDF.
+- La versión 3 se conserva en el [historial del proyecto](https://github.com/ache1312/losbronces/tree/27bfacb772d521abeb84a6ae59da8e6ddf047ddd).
+
+## Versión 3
+
+### Datos nuevos y correcciones
 
 - Se agruparon las lecturas coincidentes de los informes 412 y 412-A. Los 12 pares con discrepancias se pueden auditar en la tabla de cruces y en la ficha de lectura.
 - Se incorporaron las planillas del titular para cinco fechas, la tabla de canales de ANAM, el autocontrol de Aguas Andinas y los indicadores diarios de la red. Se mantuvo el muestreo del Maipo separado por laboratorio y tipo de agua.

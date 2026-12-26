@@ -1,6 +1,8 @@
 """Integridad de la entrega y, si se especifica una carpeta, de las descargas del navegador."""
 from pathlib import Path
 import csv, json, re, hashlib, datetime, collections, sys
+from decimal import Decimal, ROUND_HALF_UP
+from zipfile import ZipFile
 v=Path(__file__).resolve().parent.parent
 data=v/'datos'
 def js(p):return json.loads(p.read_text(encoding='utf-8-sig'))
@@ -63,6 +65,42 @@ mn=[r for r in items if r['punto_id']=='SE'and r['codigo']=='Mn-d']
 assert len(mn)==176 and sum(r['valor']!=None for r in mn)==170
 assert len({(r['fecha'],r['hora'])for r in mn})==176
 assert not any(r['caudal_m3_s'] for r in js(data/'San_Enrique.json'))
+# El gráfico es un resumen editorial. No añadir sus etiquetas a las filas de laboratorio.
+se=d['seDaily']
+assert se==js(data/'San_Enrique_32_dias.json')
+assert d['statements']==js(data/'San_Enrique_comunicados.json')
+assert (data/'Inventario_documentos.csv').read_bytes()==(data/'Fuentes.csv').read_bytes()
+assert [r['fecha'] for r in se]==[(datetime.date(2026,11,25)+datetime.timedelta(days=i)).isoformat() for i in range(32)]
+assert [r['tipo'] for r in se]==['Máximo diario']*28+['Lectura puntual']*4
+assert [r['manganeso_mg_L']for r in se]==('1,8 3,3 10,2 11,2 12,3 4,3 8,6 18,3 20,1 18,0 18,5 16,3 6,7 2,1 3,3 1,4 8,1 2,0 1,6 7,6 1,8 1,1 0,94 0,90 47,7 26,7 19,7 1,6 0,95 0,83 0,693 0,601').split()
+assert all(r['matriz']=='Agua cruda' and r['fraccion_del_grafico']=='Sin especificar' for r in se)
+assert [r['fecha'][-2:] for r in se if r['etiqueta_numerica_en_X']=='Sí']==['03','11','14','19','20','21','24','25','26']
+assert [(r['fecha'],r['hora_local_documentada']) for r in se if r['hora_local_documentada']]==[('2026-12-19','19:00'),('2026-12-23','07:00'),('2026-12-26','07:00')]
+assert [(r['fecha'],r['manganeso_mg_L']) for r in se[-4:]]==[(r['fecha_referida'],r['cifra_comunicada']) for r in d['statements']]
+assert all(r['estado']=='Documentado' for r in d['statements'])
+assert all(r['fecha']<'2026-12-01' for r in mn)
+assert sum(int(r['lecturas_Mn_A3']or 0)for r in se)==158
+assert sum(not r['fuente_previa']for r in se)==22
+def number(x):return Decimal(str(x).replace(',','.'))
+for r in se[:6]:
+ obs=[q for q in mn if q['fecha']==r['fecha'] and q['valor'] is not None]
+ assert len(obs)==r['lecturas_Mn_A3']
+ mx=max(obs,key=lambda q:q['valor'])
+ assert number(mx['valor'])==number(r['max_Mn_disuelto_A3_mg_L']) and mx['hora']==r['hora_max_observado_A3']
+ assert number(mx['valor']).quantize(Decimal('0.1'),rounding=ROUND_HALF_UP)==number(r['manganeso_mg_L'])
+se_csv=rows(data/'San_Enrique_32_dias.csv')
+assert se_csv==[{k:str(v) for k,v in row.items()} for row in se]
+sources={s['id']:s for s in d['sources']}
+assert sources['SEA3']['sha256_descarga']==sources['AA']['sha256_local']
+assert all(r['grafico_Gob_cl']==sources['SE32']['url'] for r in se)
+with ZipFile(v/'public/datos.zip')as archive:
+ assert archive.testzip() is None
+ for name in archive.namelist():
+  assert archive.read(name)==(v/name.split('/',1)[1]).read_bytes(),name
+ for ext in ('.csv','.json'):
+  name='San_Enrique_32_dias'+ext
+  assert (v/'public'/name).read_bytes()==(data/name).read_bytes()==archive.read('Los_Bronces_v3_1/datos/'+name)
+print('San Enrique, 32 fechas. 28 máximos y 4 puntuales. Seis máximos cotejados con 158 lecturas. CSV, JSON y ZIP verificados.')
 assert sum(int(r['valor_publicado']) for r in d['red'] if r['titulo']=='Muestras tomadas')==556
 assert all(r['matriz']=='Red potable' and r['tipo']=='Máximo diario' for r in items if r['punto_id']=='RED')
 assert all(r['matriz']=='Pozo crudo'for r in items if r['punto_id']=='P2')
@@ -112,5 +150,7 @@ if len(sys.argv)>1:
      assert r[field]==str(lookup[r['id']][field]),(name,field,r['id'])
   got=rows(out/('hist'+w+'.csv'))
   assert [(r['fecha'],r['valor_archivo'])for r in got]==[(r[0],r[2])for r in dec]
- print('Las 12 descargas de prueba coinciden con las filas, fechas y valores de las selecciones.')
+  for tag,n in [('se32',32),('se4',4),('sefull',32)]:
+   assert rows(out/(tag+w+'.csv'))==se_csv[-n:]
+ print('Las 21 descargas de prueba coinciden con las filas, fechas y valores de las selecciones.')
 print('OK')

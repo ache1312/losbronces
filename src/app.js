@@ -140,18 +140,20 @@ let page = 'mapa',
   vi = 0,
   si = 0;
 function route() {
-  const hash = location.hash.slice(1);
+  const hash = location.hash.slice(1).split('/')[0];
   if (hash === 'contenido') {
     $('contenido').focus();
     return;
   }
-  page = views.some(([k]) => hash === k) || hash === 'san-enrique' ? hash : 'mapa';
+  page = views.some(([k]) => hash === k) || ['san-enrique','snia','discrepancias'].includes(hash) ? hash : 'mapa';
   const inSanEnrique = page === 'san-enrique';
   $('san-enrique').hidden = !inSanEnrique;
+  $('discrepancias').hidden = page !== 'discrepancias';
+  $('snia').hidden = page !== 'snia';
   for (const [k] of views) {
     $(k).hidden = page !== k;
     const l = document.querySelector('nav a[href="#' + k + '"]');
-    if (k === (inSanEnrique ? 'mediciones' : page)) l.setAttribute('aria-current', 'page');
+    if (k === (inSanEnrique || page === 'snia' || page === 'discrepancias' ? 'mediciones' : page)) l.setAttribute('aria-current', 'page');
     else l.removeAttribute('aria-current');
   }
   closeDialog();
@@ -163,6 +165,8 @@ function route() {
     historicos: historyView,
     mediciones: measureView,
     'san-enrique': sanEnriqueView,
+    snia: sn.open,
+    discrepancias: discrepancies,
     vocerias: voiceView,
     fuentes: sourceView,
   })[page]();
@@ -181,8 +185,9 @@ const pending = db.points.filter((p) => p.x == null),
     rivers: 'Ríos',
     CEA: 'Puntos CEA',
     Captación: 'San Enrique',
+    SNIA: 'Visor MOP',
   },
-  layers = { DGA: true, Obra: true, rivers: true, CEA: false, Captación: false };
+  layers = { DGA: true, Obra: true, rivers: true, CEA: false, Captación: false, SNIA: false };
 const sym = (k) => `<i class="sym ${k}"></i>`;
 let selected = LA,
   param = 'Mn',
@@ -253,7 +258,7 @@ function drawMap() {
     if (!narrow || zoom > 1.4) label('Río San Francisco', -70.237, -33.248, 11, -55, 'river');
   }
   if (w > 700 && zoom < 1.3) label('ANDES', -70.075, -33.495, 11, -76, 'area');
-  const pts = db.points
+  const pts = db.points.concat(layers.SNIA ? sn.pins : [])
     .filter((p) => layers[p.type] && p.x != null)
     .sort((a, b) => (a.id === selected) - (b.id === selected));
   for (const p of pts) {
@@ -261,7 +266,7 @@ function drawMap() {
       active = selected === p.id,
       r = (narrow ? 4.3 : 5.7) + (zoom > 2 ? 1 : 0);
     if (x < 0 || x > w || y < 0 || y > h) continue;
-    const color = { Obra: '#d18812', DGA: '#007467', CEA: '#7643af', Captación: '#214eae' }[p.type];
+    const color = { Obra: '#d18812', DGA: '#007467', CEA: '#7643af', Captación: '#214eae', SNIA: '#ab3864' }[p.type];
     let name = p.id === LA ? 'Los Almendros' : p.n.replace(/^Río /, '');
     if (name.length > 28) name = name.slice(0, 27) + '…';
     const pw = name.length * 6.8 + 24,
@@ -378,7 +383,7 @@ function findPoints(only = false) {
   );
   const render = () => {
     let t = norm($('loc').value);
-    const ps = (only ? pending : db.points)
+    const ps = (only ? pending : db.points.concat(sn.pins))
       .filter((p) =>
         norm(
           [p.n, p.id, p.code, p.mat, p.lab, p.members, ...Object.keys(p.aliases || {})].join(' '),
@@ -394,7 +399,7 @@ function findPoints(only = false) {
           line(
             'choose',
             p.n,
-            p.type + ' · ' + (p.x == null ? 'Sin ubicación verificada' : p.mat),
+            (p.type === 'SNIA' ? 'MOP · ' + p.lab : p.type) + ' · ' + (p.x == null ? 'Sin ubicación verificada' : p.mat),
             'pin',
             p.id,
           ),
@@ -409,8 +414,13 @@ function findPoints(only = false) {
 function pick(id, center = false) {
   closeDialog();
   selected = id;
-  const p = P[id],
+  const p = P[id] || sn.map[id],
     rows = all.filter((r) => r.punto_id === id);
+  if (p.type === 'SNIA' && p.x == null) {
+    selected = LA;
+    sn.jump(p.sid);
+    return;
+  }
   param =
     id === 'P3'
       ? 'Cu'
@@ -445,10 +455,10 @@ function showLayers() {
     Object.keys(layers)
       .map(
         (k) =>
-          `<label class="check"><input type="checkbox" data-layer="${k}" ${layers[k] ? 'checked' : ''}>${layerNames[k]} ${k === 'rivers' ? '· trazados MOP' : '· ' + db.points.filter((p) => p.type === k && p.x != null).length}${sym(k)}</label>`,
+          `<label class="check"><input type="checkbox" data-layer="${k}" ${layers[k] ? 'checked' : ''}>${layerNames[k]} ${k === 'rivers' ? '· trazados MOP' : k === 'SNIA' ? '· 205 puntos' : '· ' + db.points.filter((p) => p.type === k && p.x != null).length}${sym(k)}</label>`,
       )
       .join('') +
-      `<p class="muted">Acércate para distinguir los puntos vecinos. Los símbolos cercanos pueden superponerse. Las posiciones de las bocatomas son aproximadas. El mapa no representa contaminación ni el estado de las compuertas.</p><div class="tools">${action('close', 'Ver mapa', 'primary')}${action('pending', 'Sin ubicación (' + pending.length + ')')}</div>`,
+      `<p class="muted">${action('snMissing', 'Ver 18 fichas del MOP sin coordenadas', 'bare')}<br>Acércate para distinguir los puntos vecinos. Los símbolos cercanos pueden superponerse. Las posiciones de las bocatomas son aproximadas. El mapa no representa contaminación ni el estado de las compuertas.</p><div class="tools">${action('close', 'Ver mapa', 'primary')}${action('pending', 'Sin ubicación (' + pending.length + ')')}</div>`,
   );
 }
 
@@ -630,6 +640,7 @@ function refLegend(t, why, short = false) {
   return `<div class="reftext">${t ? `<b><i class="rule"></i>${esc(t.uso)} · ${esc(limitLabel(t))}</b>${link(t.fuente, t.referencia)}` : esc(why)} ${action('refs', short ? 'Ver criterios' : 'Ver tablas y ediciones', 'bare')}</div>`;
 }
 function inspector() {
+  if (sn.map[selected]) return sn.inspect(selected);
   const p = P[selected],
     rs = all.filter((r) => r.punto_id === selected).sort(byTime),
     list = rs.filter((r) => r.codigo === param),
@@ -683,7 +694,7 @@ function inspector() {
   }
   if (!isGate && !last)
     out += message('Sin registros para este parámetro en el punto. Revisa la ficha y los demás parámetros.');
-  html('inspector', out);
+  html('inspector', out + sn.related(selected, param));
 }
 const fresh = () => ({
   punto_id: '',
@@ -785,7 +796,7 @@ function measureView() {
       note = 'Pozo del servicio rural antes del tratamiento. Se mantiene fuera de la comparación con la red.';
     s = `<div class="two"><div><h3>${esc(r.parametro)} · ${esc(r.unidad)}</h3><p class="muted">${esc(p.n)} · ${date(rows[0].fecha)}${r.fecha !== rows[0].fecha ? ' a ' + date(r.fecha) : ''} · ${esc(r.tipo)}</p>${chart(rows, t)}${refLegend(t, why)}</div><div><h3>Cómo leer el gráfico</h3><div class="callout"><p>${t ? esc(t.criterio) + ' Un valor bajo la línea no demuestra potabilidad ni descarta riesgo.' : 'Sin línea de referencia para esta selección.'}</p>${note ? '<p>' + note + '</p>' : ''}${methods.length > 1 || labs.length > 1 ? '<p>Figuran métodos o laboratorios diferentes. Los registros se muestran por separado.</p>' : ''}${rows.some((r) => r.conciliacion) ? '<p>Hay registros vinculados entre 412 y 412-A. Revisa el detalle de cada lectura.</p>' : ''}</div><div class="tools">${action('point', 'Ficha del punto', 'secondary', p.id)}${db.hist[p.id] ? action('historic', 'Comparar con otros años', 'secondary', p.id) : ''}</div></div></div>`;
   }
-  html('analysis', s);
+  html('analysis', s + (f.punto_id && rows.length ? sn.related(f.punto_id, f.codigo) : ''));
   measureTable();
 }
 const pageSize = 20;
@@ -1173,7 +1184,7 @@ function sourceView() {
   if (st === 'informes')
     html(
       'sources',
-      `<div class="callout">29 informes · 8 rotulados como derrame, 2 de seguimiento y 19 regulares. Última toma del índice al 17 dic. El número de informes no establece cuántas campañas se hicieron.</div>${heading(db.reports.length, 'informes', 'reports')}${table(
+      `<div class="callout">29 informes de 2026 · 8 rotulados como derrame, 2 de seguimiento y 19 regulares. El índice actualizado agrega cuatro de 2024 y 2025. Los puedes revisar al final de la lista. Última toma del índice al 17 dic. El número de informes no establece cuántas campañas se hicieron.</div>${heading(db.reports.length, 'informes', 'reports')}${table(
         ['Informe', 'Clasificación', 'Ingreso', 'Emisión', 'Verificación'],
         db.reports
           .slice()
@@ -1185,7 +1196,7 @@ function sourceView() {
             date(r.emision, true),
             link(r.validacion, 'Firmador'),
           ]),
-      )}`,
+      )}${sn.earlier()}`,
     );
   if (st === 'inventario') {
     html(
@@ -1302,9 +1313,12 @@ function downloads() {
   modal(
     'Descargar datos',
     (location.protocol === 'https:' || location.protocol === 'http:'
-      ? '<div class="callout public-downloads"><a href="./Contraste_Reporte_Mapocho.pdf" target="_blank" rel="noopener">Contraste con Gob.cl · PDF ↗</a><a href="./datos.zip" download="Los_Bronces_v3_1_Datos.zip">Datos y mapas · ZIP ↓</a><a href="./index.html" download="Los_Bronces_Observatorio_v3_1.html">Tablero sin conexión · HTML ↓</a></div>'
+      ? '<div class="callout public-downloads"><a href="./Contraste_Reporte_Mapocho.pdf" target="_blank" rel="noopener">Contraste con Gob.cl · PDF ↗</a><a href="./Contrastes.xlsx" download>Revisión de las cifras · Excel ↓</a><a href="./datos.zip" download="Los_Bronces_v3_2_Datos.zip">Datos y mapas · ZIP ↓</a><a href="./SNIA_V8.zip" download>Archivos originales del visor MOP · ZIP ↓</a><a href="./index.html" download="Los_Bronces_Observatorio_v3_2.html">Tablero sin conexión · HTML ↓</a></div>'
       : '') +
     '<p>Los CSV usan punto y coma y codificación UTF-8. En cada tabla también puedes exportar la selección filtrada.</p>' +
+      line('auditCSV', 'Discrepancias y respaldos', '15 casos, con documentos y enlaces en CSV','download') +
+      line('snIndex', 'MOP · 223 estaciones', 'Catálogo en CSV, incluidas las 18 ubicaciones pendientes','download') +
+      line('snJson', 'MOP · 150.505 registros', 'Serie completa y marcas de revisión en JSON','download') +
       [
         ['rows', 'Mediciones de 2026', '4.633 registros, incluidas marcas y agregados'],
         ['seDaily', 'San Enrique · 32 días', '28 máximos diarios y cuatro lecturas puntuales del gráfico oficial'],
@@ -1396,6 +1410,7 @@ function switchS(k) {
 }
 function paginate(key) {
   const n = key[1] === '+' ? 1 : -1;
+  if (key[0] === 'n') return sn.paginate(n);
   if (key[0] === 'm') {
     index += n;
     measureTable();
@@ -1418,6 +1433,21 @@ function paginate(key) {
   }
 }
 const handlers = {
+  snReport: id => sn.report(id),
+  snHistory: id => sn.history(id),
+  snAbout: () => sn.about(),
+  snFind: () => sn.search(false),
+  snMissing: () => sn.search(true),
+  snPick: (v) => sn.jump(v,$('dialog').open && $('snHas')?.value ? +$('snHas').value : undefined),
+  auditCSV: () => csv('Contrastes_Los_Bronces',db.audit),
+  snPeriod: (v) => sn.period(v),
+  snShift: (v) => sn.move(+v),
+  snExport: () => sn.exportRows(),
+  snStations: () => sn.exportStations(),
+  snDetail: (v) => sn.detail(+v),
+  snPin: (v) => sn.pin(v),
+  snIndex: () => sn.exportStations(true),
+  snJson: () => file('SNIA.json',JSON.stringify(db.snia),'application/json'),
   download: downloads,
   csv: dl,
   close: closeDialog,
@@ -1500,7 +1530,7 @@ const handlers = {
   corte: () =>
     modal(
       'Qué cubre este corte',
-      `<p>Edición independiente del 26 de diciembre de 2026, sin actualización automática. Cada fuente tiene una fecha distinta.</p>${pairs({ DGA: '29 informes de la cuenca. Última toma en el índice el 17 dic.', CEA: 'Muestras del 19 al 23 dic, presentadas por el titular.', Maipo: 'PUCV y UPLA, toma del 20 dic.', 'Red potable': 'Máximos diarios del 1 nov al 21 dic.', 'San Enrique': 'Autocontrol del 23 al 30 nov. Gráfico oficial del 25 nov al 26 dic, separado de las lecturas del operador.', Canales: 'Tabla de ANAM del 22 y 23 dic.' })}<p>Para decisiones de hoy, revisa las indicaciones vigentes de la autoridad. ${ref('S8', 'Reporte oficial')} · Salud Responde <a href="tel:6003607777">600 360 7777</a>.</p>${action('vt', 'Contrastar el reporte', 'primary', 'contraste')}`,
+      `<p>Edición independiente del 26 de diciembre de 2026, sin actualización automática. Cada fuente tiene una fecha distinta.</p>${pairs({ DGA: '29 informes de 2026 y cuatro antecedentes de 2024 y 2025. Última toma el 17 dic.', 'Visor MOP': '150.505 registros en 223 fichas de cinco organismos. Última fecha del conjunto el 17 dic.', CEA: 'Muestras del 19 al 23 dic, presentadas por el titular.', Maipo: 'PUCV y UPLA, toma del 20 dic.', 'Red potable': 'Máximos diarios del 1 nov al 21 dic.', 'San Enrique': 'Autocontrol del 23 al 30 nov. Gráfico oficial del 25 nov al 26 dic, separado de las lecturas del operador.', Canales: 'Tabla de ANAM del 22 y 23 dic.' })}<p>Para decisiones de hoy, revisa las indicaciones vigentes de la autoridad. ${ref('S8', 'Reporte oficial')} · Salud Responde <a href="tel:6003607777">600 360 7777</a>.</p>${action('vt', 'Contrastar el reporte', 'primary', 'contraste')}`,
     ),
   credits: () =>
     modal(
@@ -1670,6 +1700,7 @@ window.addEventListener('resize', () => {
     if (page === 'mapa') inspector();
     if (page === 'mediciones') measureView();
     if (page === 'historicos') historyView();
+    if (page === 'snia') sn.resize();
   }, 150);
 });
 route();

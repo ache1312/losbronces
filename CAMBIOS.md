@@ -1,5 +1,12 @@
 # Observatorio Los Bronces · 26 de diciembre de 2026
 
+## Versión 3.2 · Discrepancias y visor del MOP
+
+- Se agregaron 15 casos documentados, con acceso desde la portada, enlaces a la evidencia y un libro de ocho hojas para revisar las cifras.
+- Se guardaron 223 series del visor, sus archivos auxiliares y una capa con 205 puntos y 18 ubicaciones pendientes. Se agregaron la búsqueda, el filtro por fecha y parámetro, la descarga y los cruces con el histórico y los informes.
+- Se anotaron las diferencias de Aguas Andinas, CEA, DGA y laboratorios del Maipo. Las fechas ajustadas de noviembre se conservan identificadas sin sumarlas como un nuevo muestreo. Se cotejaron las planillas de 19 entregas del titular ante la SMA y la base complementaria del día 17.
+- Se incorporó el segundo corte del índice DGA. La base original de 2026, el gráfico de San Enrique y el histórico BNA se conservan sin sumar registros que podrían estar repetidos.
+
 ## Versión 3.1 · San Enrique
 
 - Se añadió una vista interactiva con enlace directo, dos escalas lineales, tabla accesible, exportación del período seleccionado y una ficha PDF de una página. Desde la portada se accede por **Manganeso en San Enrique**.

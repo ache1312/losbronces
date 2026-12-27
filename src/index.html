@@ -26,6 +26,8 @@
 <button data-action="riego"><i class="mint" data-icon="plant"></i><span><b>Riego</b><small>Apertura anunciada · Ver restricciones</small></span><i data-icon="right"></i></button>
 <button data-action="sanEnrique"><i class="mint" data-icon="chart"></i><span><b>Manganeso en San Enrique</b><small>Ver 32 días de datos del río</small></span><i data-icon="right"></i></button>
 </div>
+<div class="sn-shortcuts"><a class="sn-entry audit-entry" href="#discrepancias"><i data-icon="search"></i><b>¿Qué cifras no calzan?</b><span>15 casos</span><i data-icon="right"></i></a>
+<a class="sn-entry" href="#snia"><i data-icon="history"></i><b>Explorar datos del MOP</b><span>223 estaciones <em>· 5 organismos · 1966 a 2026</em></span><i data-icon="right"></i></a></div>
 <div class="workspace">
 <div class="mapcard">
 <div id="map" aria-label="Mapa interactivo de la cuenca. Los puntos también están en el buscador.">
@@ -41,7 +43,7 @@
 <div class="following"><div><div class="sectiontitle"><h2>Claves de la emergencia</h2></div><div id="quick" class="paper"></div></div><div><div class="sectiontitle"><h2>Últimas vocerías</h2><a href="#vocerias" data-action="clearV">Ver todas →</a></div><div id="latest" class="paper"></div></div></div>
 </section>
 <section id="mediciones" class="page" hidden>
-<div class="intro"><div><h1>Mediciones de 2026</h1><p>Filtra por lugar, laboratorio y fecha de muestreo. Las horas corresponden a Chile continental. <a href="#san-enrique">Ver gráfico de San Enrique</a></p></div><button class="secondary" data-action="reset">Limpiar filtros</button></div>
+<div class="intro"><div><h1>Mediciones de 2026</h1><p>Filtra por lugar, laboratorio y fecha de muestreo. Las horas corresponden a Chile continental. <a href="#san-enrique">San Enrique</a> · <a href="#snia">Datos del MOP</a></p></div><button class="secondary" data-action="reset">Limpiar filtros</button></div>
 <div class="paper padded"><div class="filters" id="dataFilters"></div>
 <div id="analysis"></div></div><div id="tableout"></div>
 </section>
@@ -88,6 +90,11 @@
     <h2>¿Tenemos todas las mediciones?</h2>
     <p>Tenemos las 32 cifras que publicó el Gobierno. Falta la planilla con las mediciones de cada hora de diciembre.</p>
     <div id="seEvidence"></div>
+    <div class="sn-se">
+      <h3>Cómo encontrar estos datos en el visor del MOP</h3>
+      <p>Busca <a href="#snia/1/46">Llegada a planta · Aguas Andinas</a>. Sus 210 registros de manganeso disuelto incluyen los 170 de la hoja de noviembre. Hay 16 pares que repiten la misma cifra con un minuto de diferencia.</p>
+      <p>La ficha <a href="#snia/192/12">Río Mapocho en San Enrique</a> reúne 32 resultados de 27 parámetros en dos fechas. La <a href="#snia/2/46">ficha de la SISS</a> aporta cuatro lecturas del 3 de diciembre sin precisar el nombre de la planta.</p>
+    </div>
     <details id="seTable"><summary id="seSummary"></summary>
       <table><thead><tr><th scope="col">Fecha</th><th scope="col">mg/L</th><th scope="col">Dato publicado y respaldo</th></tr></thead>
       <tbody id="seRows"></tbody></table>
@@ -96,8 +103,21 @@
   </div>
   <article id="seSheet"></article>
 </section>
+<section id="discrepancias" class="page" hidden></section>
+<section id="snia" class="page" hidden>
+  <div class="intro"><div><h1>Datos del MOP</h1>
+      <p>223 estaciones · 5 organismos · <a href="#discrepancias">Ver discrepancias</a></p></div>
+    <button class="secondary" data-action="snAbout"><i data-icon="info"></i> Sobre los datos</button>
+  </div>
+  <div class="sn-quick"><a href="#snia/190/12">Los Almendros</a><a href="#snia/1/46">San Enrique</a><a href="#snia/200/12">San Francisco</a></div>
+  <div class="paper sn-panel">
+    <div id="snFilters"></div>
+    <div class="sn-columns"><div id="snMain"></div><div id="snCompare"></div></div>
+  </div>
+  <div id="snResults"></div>
+</section>
 <section id="historicos" class="page" hidden>
-<div class="intro"><div><h1>Históricos de la DGA</h1><p>1966–2025 · 29 estaciones · 71.681 registros. La cobertura cambia según el lugar y el parámetro.</p></div><button class="secondary" data-action="histInfo">Cómo comparar</button></div>
+<div class="intro"><div><h1>Históricos de la DGA</h1><p>1966–2025 · 29 estaciones · 71.681 registros. La cobertura varía. <a href="#snia">Explorar 223 estaciones en el visor del MOP</a>.</p></div><button class="secondary" data-action="histInfo">Cómo comparar</button></div>
 <div class="paper padded"><div class="filters" id="historyFilters"></div><div id="history"></div></div><div id="histRows"></div>
 </section>
 <section id="vocerias" class="page" hidden>
@@ -108,6 +128,6 @@
 <div class="intro"><div><h1>Fuentes y método</h1><p>Inventario parcial al 26 de diciembre de 2026. Los enlaces externos requieren conexión.</p></div><button data-action="download" class="secondary">Descargas</button></div>
 <div class="tabs" id="sourceTabs"></div><div id="sources"></div>
 </section>
-<footer><span>Observatorio Los Bronces · v3.1 · 26 dic 2026 · <a href="https://github.com/ache1312/losbronces" target="_blank" rel="noopener noreferrer">Código y datos ↗</a></span><span>Edición independiente sin actualización en vivo. <a href="https://www.gob.cl/reportemapocho/" target="_blank" rel="noopener">Reporte oficial ↗</a></span></footer>
+<footer><span>Observatorio Los Bronces · v3.2 · 26 dic 2026 · <a href="https://github.com/ache1312/losbronces" target="_blank" rel="noopener noreferrer">Código y datos ↗</a></span><span>Edición independiente sin actualización en vivo. <a href="https://www.gob.cl/reportemapocho/" target="_blank" rel="noopener">Reporte oficial ↗</a></span></footer>
 </main><dialog id="dialog" aria-labelledby="dialogTitle"><div class="dhead"><h2 id="dialogTitle"></h2><button data-action="close" aria-label="Cerrar"><i data-icon="x"></i></button></div><div id="modalBody"></div></dialog>
 <script id="dataset" type="application/json">@@DATA@@</script><script>@@JS@@</script></body></html>

@@ -60,7 +60,7 @@ const assert = require('assert/strict'),
     );
     for (let w of [320, 375, 430, 768, 1024, 1440]) {
       await p.setViewportSize({ width: w, height: 900 });
-      for (let k of ['mapa', 'mediciones', 'san-enrique', 'historicos', 'vocerias', 'fuentes']) {
+      for (let k of ['mapa', 'mediciones', 'san-enrique', 'snia', 'discrepancias', 'historicos', 'vocerias', 'fuentes']) {
         await p.evaluate((v) => {
           location.hash = v;
         }, k);
@@ -77,7 +77,7 @@ const assert = require('assert/strict'),
       }
     }
     assert.deepEqual(errors, []);
-    console.log('OK · seis vistas sin desborde horizontal a 320, 375, 430, 768, 1024 y 1.440 px.');
+    console.log('OK · ocho vistas sin desborde horizontal a 320, 375, 430, 768, 1024 y 1.440 px.');
   } finally {
     await b.close();
   }

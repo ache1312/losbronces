@@ -1,0 +1,99 @@
+﻿id;parametro;unidad;grupo;registros;estaciones;codigo_2026;codigos_historicos
+0;Potencial de Hidrógeno;unidad pH;Básicos del agua;7832;217;ph;6020
+1;Conductividad Eléctrica;uS/cm;Básicos del agua;7353;216;;
+2;Temperatura;°C;Básicos del agua;6525;189;temperatura;5140
+3;Cloruro;mg/L;Sales e iones;6091;200;Cl-;6182
+4;Sulfato;mg/L;Sales e iones;5873;207;SO4-2;6341
+5;Cobre Total;mg/L;Metales y metaloides;5111;206;Cu;8145
+6;Fosfato;mg/L;Materia orgánica y nutrientes;5067;163;;
+7;Nitrógeno de Nitrato;mg/L;Materia orgánica y nutrientes;4833;153;;
+8;Hierro Total;mg/L;Metales y metaloides;4772;205;Fe;8203
+9;Arsénico Total;mg/L;Metales y metaloides;4505;195;As;8041 8045
+10;Oxígeno Disuelto;mg/L;Básicos del agua;4290;84;od;6000 6001
+11;Cinc Total;mg/L;Metales y metaloides;4021;162;Zn;8465
+12;Manganeso Total;mg/L;Metales y metaloides;3939;188;Mn;8281
+13;Plomo Total;mg/L;Metales y metaloides;3933;184;Pb;8381 8383
+14;Cadmio Total;mg/L;Metales y metaloides;3622;176;Cd;8103
+15;Mercurio Total;mg/L;Metales y metaloides;3447;158;Hg;8303
+16;Níquel Total;mg/L;Metales y metaloides;3341;142;Ni;8341
+17;Potasio Disuelto;mg/L;Sales e iones;2933;108;;8400
+18;Cobalto Total;mg/L;Metales y metaloides;2927;134;Co;9911
+19;Sodio Disuelto;mg/L;Sales e iones;2920;108;;8440
+20;Calcio Disuelto;mg/L;Sales e iones;2918;109;;8120
+21;Magnesio Disuelto;mg/L;Sales e iones;2906;106;;8260
+22;Plata Total;mg/L;Metales y metaloides;2844;114;Ag;8361
+23;Molibdeno Total;mg/L;Metales y metaloides;2822;136;Mo;8320
+24;Boro Total;mg/L;Metales y metaloides;2808;76;B;6100
+25;Demanda Química de Oxígeno;mg O2/L;Materia orgánica y nutrientes;2765;51;;
+26;Aluminio Total;mg/L;Metales y metaloides;2646;132;Al;8021
+27;Bicarbonato;mg/L;Sales e iones;2608;163;;6080
+28;Cromo Total;mg/L;Metales y metaloides;2583;141;Cr;
+29;Magnesio Total;mg/L;Sales e iones;2358;186;;8263
+30;Razón de Adsorción de Sodio;;Básicos del agua;2286;42;;
+31;Carbonato;mg/L;Sales e iones;2275;61;;6120
+32;Selenio Disuelto;mg/L;Metales y metaloides;2272;41;;8420
+33;Calcio Total;mg/L;Sales e iones;2222;186;;8125
+34;Saturación de Oxígeno;%;Básicos del agua;2204;72;od-sat;
+35;Sodio Total;mg/L;Sales e iones;1787;173;;8441
+36;Potasio Total;mg/L;Sales e iones;1783;173;;8403
+37;Cromo Hexavalente;mg/L;Metales y metaloides;1753;41;;
+38;Cinc Disuelto;mg/L;Metales y metaloides;1398;33;Zn-d;8460
+39;Turbiedad;UNT;Básicos del agua;1378;125;turbiedad;
+40;Plomo Disuelto;mg/L;Metales y metaloides;1366;71;Pb-d;8380
+41;Níquel Disuelto;mg/L;Metales y metaloides;1322;48;Ni-d;8340
+42;Demanda Biológico de Oxígeno tras 5 días de Reacción;mg O2/L;Materia orgánica y nutrientes;1240;36;;
+43;Selenio Total;mg/L;Metales y metaloides;960;150;Se;8423
+44;Nitrógeno de Nitrito;mg/L;Materia orgánica y nutrientes;905;73;;
+45;Alcalinidad Total;mg/L CaCO3;Básicos del agua;556;121;;
+46;Manganeso Disuelto;mg/L;Metales y metaloides;521;46;Mn-d;
+47;Sílice;mg/L;Sales e iones;479;13;;
+48;Nitrógeno de Nitrato + Nitrógeno de Nitrito;mg/L;Materia orgánica y nutrientes;375;63;;
+49;Sólidos Disueltos Totales;mg/L;Básicos del agua;372;125;;
+50;Fósforo Total;mg/L;Materia orgánica y nutrientes;337;33;;
+51;Potencial Redox;mV;Básicos del agua;303;106;;
+52;Fluoruro;mg/L;Sales e iones;277;67;;
+53;Clorofila a;ug/L;Materia orgánica y nutrientes;256;5;;
+54;Cromo Disuelto;mg/L;Metales y metaloides;190;41;Cr-d;
+55;Nitrógeno Total;mg/L;Materia orgánica y nutrientes;126;4;;
+56;Nitrato;mg/L;Materia orgánica y nutrientes;114;61;;
+57;Amoniaco;mg/L;Materia orgánica y nutrientes;102;59;;
+58;Cianuro Total;mg/L ó ug/L (deberá ser especificado en el campo reportado);Materia orgánica y nutrientes;99;50;;
+59;Hierro Disuelto;mg/L;Metales y metaloides;69;31;Fe-d;
+60;Sólidos Suspendidos Totales;mg/L;Básicos del agua;48;10;;
+61;Nitrógeno Total Kjeldhal;mg/L;Materia orgánica y nutrientes;46;4;;
+62;Aluminio Disuelto;mg/L;Metales y metaloides;45;25;Al-d;
+63;Cobre Disuelto;mg/L;Metales y metaloides;44;25;Cu-d;
+64;Amonio;mg/L;Materia orgánica y nutrientes;40;1;;
+65;Cobalto Disuelto;mg/L;Metales y metaloides;35;23;Co-d;
+66;Arsénico Disuelto;mg/L;Metales y metaloides;30;15;As-d;
+67;Acidez;mg/L CaCO3;Básicos del agua;30;5;;
+68;Zinc Total;unidad pH;Metales y metaloides;30;5;;
+69;Litio Total;mg/L;Metales y metaloides;30;5;;
+70;Zinc Total;mg/L;Metales y metaloides;29;21;Zn;8465
+71;Zinc Disuelto;mg/L;Metales y metaloides;29;21;Zn-d;8460
+72;Cadmio Disuelto;mg/L;Metales y metaloides;27;19;Cd-d;
+73;Olor (Caliente);;Básicos del agua;19;1;;
+74;Coliformes Fecales;NMP/100ml;Otros parámetros;19;19;;
+75;Litio Disuelto;mg/L;Metales y metaloides;16;16;;8240
+76;Transparencia;m;Básicos del agua;7;3;;
+77;Dureza Cálcica;mg/L CaCO3;Básicos del agua;5;5;;
+78;Dureza Total;mg/L CaCO3;Básicos del agua;5;5;;
+79;Dureza Magnésica;mg/L CaCO3;Básicos del agua;5;5;;
+80;Temperatura ingreso FQ;° C;Básicos del agua;5;5;;
+81;Sodio Porcentual;%;Sales e iones;5;5;;
+82;Oxidabilidad;mg/L;Otros parámetros;5;5;;
+83;Nitrito;mg/L;Materia orgánica y nutrientes;3;3;;
+84;Molibdeno Disuelto;mg/L;Metales y metaloides;3;3;Mo-d;
+85;Color Verdadero;Escala Pt-Co;Básicos del agua;2;2;;
+86;Olor;;Básicos del agua;2;2;;
+87;Sólidos Sedimentables;ml/L;Básicos del agua;2;2;;
+88;Aceites y Grasas;mg/L;Otros parámetros;2;2;;
+89;Cianuro;mg/L;Materia orgánica y nutrientes;2;2;;
+90;Fósforo;mg/L;Materia orgánica y nutrientes;2;2;;
+91;Nitrógeno Total Kjeldahl;mg/L;Materia orgánica y nutrientes;2;2;;
+92;Bario Total;mg/L;Metales y metaloides;2;2;;
+93;Berilio Total;mg/L;Metales y metaloides;2;2;;
+94;Vanadio Total;mg/L;Metales y metaloides;2;2;;
+95;Estaño Total;mg/L;Metales y metaloides;2;2;;
+96;Nitrógeno Orgánico;mg/L;Materia orgánica y nutrientes;2;2;;
+97;Plata Disuelta;mg/L;Metales y metaloides;1;1;Ag-d;

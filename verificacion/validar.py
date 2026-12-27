@@ -19,7 +19,7 @@ assert d['voices']==js(data/'Vocerias.json') and d['compare']==js(data/'Contrast
 assert d['refs']==js(data/'Referencias_de_calidad.json') and d['gates']==js(data/'Bocatomas_bitacora.json')
 assert d['sources']==js(data/'Fuentes.json')
 docs=rows(data/'Inventario_PDF.csv')
-assert len(docs)==46
+assert len(docs)==47
 for r in docs:
  assert r['URL'].startswith('http') and re.fullmatch('[a-f0-9]{64}',r['SHA256'])
 for s in d['sources']:
@@ -99,7 +99,7 @@ with ZipFile(v/'public/datos.zip')as archive:
   assert archive.read(name)==(v/name.split('/',1)[1]).read_bytes(),name
  for ext in ('.csv','.json'):
   name='San_Enrique_32_dias'+ext
-  assert (v/'public'/name).read_bytes()==(data/name).read_bytes()==archive.read('Los_Bronces_v3_1/datos/'+name)
+  assert (v/'public'/name).read_bytes()==(data/name).read_bytes()==archive.read('Los_Bronces_v3_2/datos/'+name)
 print('San Enrique, 32 fechas. 28 máximos y 4 puntuales. Seis máximos cotejados con 158 lecturas. CSV, JSON y ZIP verificados.')
 assert sum(int(r['valor_publicado']) for r in d['red'] if r['titulo']=='Muestras tomadas')==556
 assert all(r['matriz']=='Red potable' and r['tipo']=='Máximo diario' for r in items if r['punto_id']=='RED')
@@ -153,4 +153,58 @@ if len(sys.argv)>1:
   for tag,n in [('se32',32),('se4',4),('sefull',32)]:
    assert rows(out/(tag+w+'.csv'))==se_csv[-n:]
  print('Las 21 descargas de prueba coinciden con las filas, fechas y valores de las selecciones.')
+sn=d['snia']
+assert sn==js(data/'SNIA.json') and len(sn['stations'])==len(sn['series'])==223
+assert len(sn['params'])==98
+assert len(rows(data/'SNIA_contraste_DGA.csv'))==749
+assert len(js(data/'Indice_DGA_20261226.json')['informes'])==33
+assert sn['counts']['A']==233 and sn['counts']['T']==4 and sn['counts']['B']==20 and sn['counts']['E']==10
+pts=js(v/'mapa/SNIA.geojson')['features']
+assert len(pts)==223 and len([p for p in pts if p['geometry']])==205
+assert all(p['geometry'] is None or p['geometry']['type']=='Point' and -180<=p['geometry']['coordinates'][0]<=180 and -90<=p['geometry']['coordinates'][1]<=90 for p in pts)
+with ZipFile(v/'public/SNIA_V8.zip') as arc:
+ assert arc.testzip() is None
+ assert sha(v/'public/SNIA_V8.zip')==sha(v/'insumos/SNIA_V8.zip')
+ rr=rows(data/'SNIA_inventario.csv')
+ assert len(rr)==226
+ for r in rr:assert hashlib.sha256(arc.read(r['archivo'])).hexdigest()==r['sha256']
+reg=collections.Counter()
+snsubset=collections.defaultdict(list)
+with (data/'SNIA_registros.csv').open(encoding='utf-8-sig',newline='') as fp:
+ for r in csv.DictReader(fp,delimiter=';'):
+  t=sn['series'][r['ficha']][r['parametro_id']][int(r['fila_serie'])-1]
+  assert (t[0],t[1],t[3])==(r['fecha'],r['hora'],r['comparador'])
+  if t[3]:
+   assert not r['valor'] and not r['texto'] and Decimal(r['limite'])==Decimal(str(t[2]))
+  elif r['texto']:assert r['texto']==t[2]
+  else:assert Decimal(r['valor'])==Decimal(str(t[2]))
+  reg[r['comparador'] or ('texto' if r['texto'] else 'numero')]+=1
+  if r['ficha']=='190' and r['parametro_id']=='5' and r['fecha']>='2026-11-25':
+   snsubset['snCu'].append(r)
+   if r['fecha']<='2026-12-05':snsubset['snCuCorto'].append(r)
+  if r['ficha']=='193' and r['parametro_id']=='46':snsubset['snMolina'].append(r)
+assert reg=={'numero':107851,'<':42606,'>':27,'texto':21}
+assert d['audit']==rows(data/'Discrepancias.csv')==js(data/'Discrepancias.json') and len(d['audit'])==15
+assert sha(data/'Discrepancias.csv')==sha(v/'public/Discrepancias.csv')
+cr=rows(data/'CEA_cotejo_PDF.csv')
+assert len(cr)==2919 and len({r['muestra']for r in cr})==209
+assert len(set(q['sha_pdf']for q in cr if q['sha_pdf']))==416
+assert collections.Counter(r['cotejo_pdf']for r in cr)=={'Coincide':2895,'Revisar':12,'PDF sin cotejo':12}
+assert sum(r['grupo']=='Laboratorio' and r['cotejo_pdf']=='Coincide'for r in cr)==1672
+assert sum(1 for r in cr if r['comp_fila'])==752
+assert sum(1 for r in cr if r['visor'])==1043
+assert len(rows(data/'CEA_complementaria_Cu_Mn.csv'))==1907
+assert len(rows(data/'CEA_anexos.csv'))==19
+print('SNIA · 150.505 registros cotejados con el HTML, 226 huellas comprobadas y 18 fichas sin coordenadas. CEA · 416 PDF asociados y 2.907 cotejos por folio. 15 casos con cobertura diferenciada.')
+if len(sys.argv)>1:
+ out=Path(sys.argv[1])
+ for w in ['390','1366']:
+  assert rows(out/('casos'+w+'.csv'))==d['audit']
+  for name,selected in snsubset.items():
+   got=rows(out/(name+w+'.csv'))
+   assert len(got)==len(selected)
+   for s,t in zip(got,selected):
+    assert all(s[k]==v for k,v in t.items()),(name,t['id'])
+ print('Las ocho descargas adicionales corresponden a los casos y a los filtros del MOP.')
+
 print('OK')

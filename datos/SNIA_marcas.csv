@@ -1,0 +1,17 @@
+﻿marca;significado;filas
+E;La planilla de Anglo American y el visor difieren del PDF de terreno de CEA. Revisar ambos documentos.;10
+L;El PDF declara un límite de detección mayor que el resultado numérico. Verificar con el laboratorio.;3
+R;Fila repetida en el visor. Se muestra una vez en el gráfico.;1366
+M;Mismo valor un minuto antes en otra hoja de A3. Posible repetición.;16
+B;A3 indica una fecha ajustada para el gráfico. No se grafica como muestra del 23 nov. Revisar la toma del 19 nov.;20
+T;El manganeso disuelto figura por encima del total en la planilla A3. Falta validar el par.;4
+H;El CSV omite la hora. A3 consigna 00:00.;5
+P;pH fuera de 0 a 14. Revisar el dato original.;6
+U;La unidad requiere verificación. No se grafica.;129
+F;Mismo día, parámetro y cifra que en el histórico DGA. Verificar hora y muestra.;42630
+I;Coinciden fecha, hora y resultado con un informe DGA.;588
+D;Coinciden fecha y cifra con un informe DGA. La hora difiere o falta.;56
+V;Hay otra cifra en un informe DGA de la fecha. Revisar las versiones.;4
+C;La cifra coincide al redondear a la precisión impresa. Revisar la hora.;8
+S;El informe DGA solo muestra una marca para este parámetro.;10
+A;El valor figura en la planilla A3 de Aguas Andinas.;233

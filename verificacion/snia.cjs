@@ -23,7 +23,12 @@ const dir=process.env.OUT||__dirname;
    };
    p.setDefaultTimeout(5200);p.on('pageerror',e=>err.push(e.message));
    const res=await p.goto(url,{timeout:36000});
-   if(url.startsWith('https:'))assert((await res.body()).equals(fs.readFileSync('public/index.html')));
+   if(url.startsWith('https:')){
+     assert.equal(res.status(),200);
+     const bytes=await (await ctx.request.get(url,{timeout:36000})).body();
+     assert(bytes.equals(fs.readFileSync('public/index.html')));
+     assert(await p.evaluate(()=>db.audit.length===15 && db.snia.stations.length===223));
+   }
    await tap('.audit-entry');
    await p.locator('#au-ph[open]').waitFor();
    assert.match(await p.innerText('#au-ph'),/6,153/);
